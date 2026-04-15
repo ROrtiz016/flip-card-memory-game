@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flip Card Memory Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="home-screen" class="screen active" aria-label="Choose game topic">
+        <header class="hero">
+          <h1>Flip Card Memory Game</h1>
+          <p>Choose your topic to start playing.</p>
+        </header>
+
+        <div class="topic-grid">
+          <button class="topic-card topic-animals" data-topic="animals" type="button">
+            <span class="topic-emoji" aria-hidden="true">🐶 🐸 🦊</span>
+            <span class="topic-label">Animals</span>
+          </button>
+          <button class="topic-card topic-fruits" data-topic="fruits" type="button">
+            <span class="topic-emoji" aria-hidden="true">🍓 🍌 🍎</span>
+            <span class="topic-label">Fruits</span>
+          </button>
+          <button class="topic-card topic-space" data-topic="space" type="button">
+            <span class="topic-emoji" aria-hidden="true">🚀 🌙 🪐</span>
+            <span class="topic-label">Space</span>
+          </button>
+          <button class="topic-card topic-sports" data-topic="sports" type="button">
+            <span class="topic-emoji" aria-hidden="true">⚽ 🏀 🏈</span>
+            <span class="topic-label">Sports</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen" aria-live="polite" aria-label="Memory game">
+        <header class="game-header">
+          <button id="back-button" class="back-button" type="button">← Topics</button>
+          <div class="game-title-wrap">
+            <h2 id="game-title">Memory Match Time!</h2>
+            <p id="game-subtitle">Tap two cards to find a pair.</p>
+            <span id="game-topic-chip" class="topic-chip">Topic: Animals</span>
+          </div>
+          <button id="restart-button" class="restart-button" type="button">Restart</button>
+        </header>
+
+        <div class="stats-bar">
+          <span id="move-count">Moves: 0</span>
+          <span id="timer-count">Time: 00:00</span>
+          <span id="match-count">Matches: 0/10</span>
+        </div>
+
+        <div id="game-board" class="game-board" role="grid" aria-label="Memory cards"></div>
+        <p id="win-message" class="win-message" hidden>You did it! Great memory! 🎉</p>
+      </section>
+    </main>
+
+    <div id="fact-modal" class="modal-overlay" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fact-modal-title">
+        <h3 id="fact-modal-title">Fun Fact!</h3>
+        <p id="fact-text">Did you know? Penguins can swim very fast!</p>
+        <button id="fact-ok-button" class="modal-button primary" type="button">OK</button>
+      </div>
+    </div>
+
+    <div id="win-modal" class="modal-overlay" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="win-modal-title">
+        <h3 id="win-modal-title">You won! 🎉</h3>
+        <p id="win-stats">Moves: 0 • Time: 00:00</p>
+        <p>Amazing memory! Want to play again?</p>
+        <div class="modal-actions">
+          <button id="play-again-button" class="modal-button primary" type="button">Play Again</button>
+          <button id="go-home-button" class="modal-button" type="button">Go Home</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
